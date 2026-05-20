@@ -19,15 +19,13 @@ func NewStorage() *Storage {
 	}
 }
 
-func (s *Storage) FindById(id string) (dto.ShortURL, error) {
-	shortUrl, ok := s.urlData[id]
-	if !ok {
-		return shortUrl, apperror.ErrShortURLNotFound
-	}
-	return shortUrl, nil
-}
-
 func (s *Storage) Create(userURL string) (dto.ShortURL, error) {
+
+	_, err := url.ParseRequestURI(userURL)
+	if err == nil {
+		return dto.ShortURL{}, apperror.ErrInvalidUrlFormat
+	}
+
 	shortID := s.getRandomID()
 	newShortURL := url.URL{
 		Host:   "localhost:8080",
@@ -41,6 +39,14 @@ func (s *Storage) Create(userURL string) (dto.ShortURL, error) {
 	}
 	s.urlData[shortID] = shortURL
 	return shortURL, nil
+}
+
+func (s *Storage) FindById(id string) (dto.ShortURL, error) {
+	shortUrl, ok := s.urlData[id]
+	if !ok {
+		return shortUrl, apperror.ErrShortURLNotFound
+	}
+	return shortUrl, nil
 }
 
 func (s *Storage) getRandomID() string {
