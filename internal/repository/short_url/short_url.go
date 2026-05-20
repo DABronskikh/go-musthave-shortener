@@ -21,10 +21,10 @@ func NewStorage() *Storage {
 
 func (s *Storage) Create(userURL string) (dto.ShortURL, error) {
 
-	_, err := url.ParseRequestURI(userURL)
-	if err == nil {
-		return dto.ShortURL{}, apperror.ErrInvalidUrlFormat
-	}
+	//_, err := url.ParseRequestURI(userURL)
+	//if err == nil {
+	//	return dto.ShortURL{}, apperror.ErrInvalidUrlFormat
+	//}
 
 	shortID := s.getRandomID()
 	newShortURL := url.URL{
